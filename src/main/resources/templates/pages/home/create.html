@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+
+      xmlns:layout="http://www.ultra.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/main}">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${title}">Title</title>
+</head>
+<body>
+<div layout:fragment="content">
+
+
+    <h1 th:text="${title}"></h1>
+
+    <form th:action="@{/home/create}" method="post" th:object="${person}">
+        <input type="hidden" th:field="*{id}">
+        Name : <input type="text" th:field="*{name}"><br>
+        Surname : <input type="text" th:field="*{surname}"><br>
+        Age : <input type="number" th:field="*{age}"><br>
+        IsAdmin <input type="checkbox" th:field="*{admin}"><br>
+        Gender :
+        <span th:each="gender : ${genders}">
+         <input type="radio" name="gender" th:value="${gender}"
+                th:checked="${person.gender != null and person.gender == gender}"
+         >
+
+        <label th:text="${gender}"></label>
+    </span>
+        <br>
+
+
+        <button type="submit">Create</button>
+    </form>
+
+    <a th:href="@{/home/hi}">Cancel</a>
+
+</div>
+</body>
+</html>

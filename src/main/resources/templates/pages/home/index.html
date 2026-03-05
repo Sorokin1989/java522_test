@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+
+      xmlns:layout="http://www.ultra.net.nz/thymeleaf/layout"
+layout:decorate="~{layouts/main}">
+
+<body>
+<main layout:fragment="content">
+
+
+
+    <a th:class="btn-a" th:href="@{/home/deleteAll}">Delete All</a>
+    <a th:class="btn-a" th:href="@{/home/addAll}">Add All</a>
+    <a th:class="btn-a" th:href="@{/home/add}">Add</a>
+
+
+    <div th:if="${status==true}">
+        <p>Данные добавлены! </p>
+    </div>
+
+    <div th:unless="${status==true}">
+        <p>Данные не добавлены! </p>
+    </div>
+
+
+    <div th:if="${people==null}">
+        <span>Нет данных!</span>
+    </div>
+
+
+    <div th:if="${people!=null and people.size()!=0}">
+        <table border="2">
+            <thead>
+            <tr>
+                <th onclick="sortTable(0)">id</th>
+                <th onclick="sortTable(1)">name</th>
+                <th onclick="sortTable(2)">surname</th>
+                <th onclick="sortTable(3)">Age</th>
+                <th onclick="sortTable(4)">isAdmin</th>
+                <th onclick="sortTable(5)">Gender</th>
+                <th>Btns</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:style="${person.getAdmin() ? 'color:red;' :''}" th:each="person : ${people}"
+                th:attr="data-id=${person.getId()}">
+
+                <td th:text="${person.getId()}"></td>
+                <td th:text="${person.getName()}"></td>
+                <td th:text="${person.getSurname()}"></td>
+                <td th:text="${person.getAge()}"></td>
+                <td th:text="${person.getAdmin()}"></td>
+                <td>
+                    <div th:switch="${person.getGender()}">
+
+                        <span th:case="'MALE'">Мальчик</span>
+                        <span th:case="'FEMALE'">Девочка</span>
+                        <span th:case="'OTHER'">Other</span>
+                        <span th:case="*">Unknown</span>
+                    </div>
+                </td>
+
+                <td>
+                    <div class="container">
+                        <a class="btn-a del btn-delete" th:href="@{/home/delete/{id}(id=${person.getId()})}">Delete</a>
+
+
+                        <form onsubmit="return confirm('Вы уверены?')"
+                              th:action="@{/home/delete/{id}(id=${person.getId()})}" method="post">
+
+                            <input hidden name="_method" value="delete">
+                            <button type="submit" class="btn-a del btn-delete">Delete2</button>
+                        </form>
+
+                        <button class="btn-a del btn-delete" th:onclick="'deletePerson('+${person.getId()}+')'">Delete3
+                        </button>
+                        <a class="btn-a edit btn-update"
+                           th:href="@{/home/edit/{id}(id=${person.getId()})}">Edit</a>
+
+                    </div>
+                </td>
+            </tr>
+
+            </tbody>
+        </table>
+    </div>
+
+
+
+    <script th:src="@{/js/script.js}"> </script>
+</main>
+</body>
+</html>

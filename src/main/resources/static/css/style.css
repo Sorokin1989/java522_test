@@ -1,0 +1,43 @@
+h1 {
+    color: red;
+    background-color: aqua;
+    font-size: 50px;
+}
+
+th:hover {
+    cursor: pointer;
+    background-color: aqua;
+}
+
+* {
+    user-select: none;
+}
+
+.btn-a {
+    border: 3px solid black;
+    text-decoration: none;
+    background-color: green;
+    color: white;
+}
+
+.btn-a:hover {
+    background-color: gray;
+    color: black;
+}
+
+.del {
+    background-color: red;
+    margin: 5px;
+}
+
+.container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+}
+
+.edit{
+    background-color: yellow;
+    color: black;
+}
